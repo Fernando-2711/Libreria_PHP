@@ -1,0 +1,11 @@
+{
+    "name": "proyecto/php",
+    "description": "Proyecto PHP de desarrollo",
+    "type": "project",
+    "require": {},
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}
