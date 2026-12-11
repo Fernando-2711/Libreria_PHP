@@ -1,12 +1,59 @@
 <?php
 
-// Para cargar automáticamente todas las clases
-require_once __DIR__ . '/../vendor/autoload.php';
+declare(strict_types=1);
 
-use App\Models\Libro;
+session_start();
 
-$libro= new LIbro;
+require_once 'Controllers/LibroController.php';
+require_once 'Controllers/CarritoController.php';
 
-$libro->saludo();
-	
+$controller = new LibroController();
 
+if (isset($_GET['accion'])) {
+
+    switch ($_GET['accion']) {
+
+        case 'detalle':
+            $controller->detalle();
+            break;
+
+        case 'agregar':
+            $controller->agregarAlCarrito();
+            break;
+        case 'carrito':
+
+            $carritoController = new CarritoController();
+
+            $carritoController->mostrar();
+
+            break;
+        case 'actualizar':
+
+            $carritoController = new CarritoController();
+
+            $carritoController->actualizar();
+
+            break;
+        case 'eliminar':
+
+            $carritoController = new CarritoController();
+
+            $carritoController->eliminar();
+
+            break;
+        case 'vaciar':
+
+            $carritoController = new CarritoController();
+
+            $carritoController->vaciar();
+
+            break;
+
+        default:
+            $controller->catalogo();
+    }
+
+} else {
+
+    $controller->catalogo();
+}
